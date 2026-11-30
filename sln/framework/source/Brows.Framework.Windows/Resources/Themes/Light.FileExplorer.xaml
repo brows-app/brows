@@ -122,6 +122,8 @@
   <SolidColorBrush x:Key="Brows.Theme.MBoxEntryPreview.Status.Foreground"
                    Color="{StaticResource Brows.Theme.Color.Muted}" po:Freeze="True"/>
 
+  <SolidColorBrush x:Key="Brows.Theme.AzureStorageProvider.StatusForeground"
+                   Color="{StaticResource Brows.Theme.Color.Warning}" po:Freeze="True"/>
   <SolidColorBrush x:Key="Brows.Theme.MBoxProvider.StatusForeground"
                    Color="{StaticResource Brows.Theme.Color.Warning}" po:Freeze="True"/>
   <SolidColorBrush x:Key="Brows.Theme.MBoxProvider.StatusReadingForeground"

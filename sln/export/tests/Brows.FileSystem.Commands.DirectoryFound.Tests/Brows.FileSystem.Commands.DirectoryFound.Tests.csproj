@@ -1,0 +1,5 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../source/Brows.FileSystem.Commands.DirectoryFound/Brows.FileSystem.Commands.DirectoryFound.csproj" />
+  </ItemGroup>
+</Project>

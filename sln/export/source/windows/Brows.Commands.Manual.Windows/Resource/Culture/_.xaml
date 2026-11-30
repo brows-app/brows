@@ -62,6 +62,11 @@
     <Border/>
     <notices:MingwW64Notice/>
     <Border/>
+    <notices:AzureSdkNotice/>
+    <notices:MicrosoftAuthenticationLibraryNotice/>
+    <notices:IdentityModelNotice/>
+    <notices:ApacheArrowNotice/>
+    <notices:DotNetLibrariesNotice/>
     <notices:DotNetNotice/>
     <Border/>
     <notices:OpenSslNotice/>

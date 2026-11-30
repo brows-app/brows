@@ -48,4 +48,21 @@
     <Using Include="TimeSpan = System.TimeSpan"/>
     <Using Include="Type = System.Type"/>
   </ItemGroup>
+  <!--
+    Returns the assets file that _Brows_Target_GetPackageRuntimeFiles reads, as evaluated for the caller's properties.
+  -->
+  <Target Name="_Brows_Target_GetProjectAssetsFile" Returns="$(ProjectAssetsFile)" />
+  <!--
+    Returns the package runtime files of this project's closure after the SDK's conflict resolution, without
+    building anything. Callers pass CopyLocalLockFileAssemblies=true. See _Brows_Target_CopyExportDependencies.
+  -->
+  <Target Name="_Brows_Target_GetPackageRuntimeFiles"
+          DependsOnTargets="ResolvePackageAssets;ResolveLockFileReferences;ResolveLockFileCopyLocalFiles;_HandlePackageFileConflicts"
+          Returns="@(_Brows_Item_PackageRuntimeFile)">
+    <ItemGroup>
+      <_Brows_Item_PackageRuntimeFile Include="@(ReferenceCopyLocalPaths)"
+                                      Condition="'%(ReferenceCopyLocalPaths.AssetType)' == 'runtime' or '%(ReferenceCopyLocalPaths.AssetType)' == 'native'"
+                                      Brows_DeploysPrivateDependencies="$(BrowsPrivateDependencies)" />
+    </ItemGroup>
+  </Target>
 </Project>

@@ -1,0 +1,17 @@
+#
+# WARNING: This file will be overwritten when a new version of the application is installed.
+# To customize the application's configuration, create a file named azurestorage.conf in this
+# directory's parent that contains only the settings you want to change. This file is
+# loaded first, and the settings in that file override the ones here.
+#
+
+# Requested number of entries per service page.
+PageSize = 500
+
+# Maximum number of entries listed at one level.
+ListingEntryMax = 10000
+
+# Preview limits, in bytes.
+Stream.Text.SourceLengthMax = 1000000
+Stream.Markdown.SourceLengthMax = 1000000
+Stream.Image.SourceLengthMax = 10000000

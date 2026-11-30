@@ -1,0 +1,113 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:brows="http://schemas.brows.app/winfx/2026/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:Brows"
+                    xmlns:detail="clr-namespace:Brows.Detail;assembly=Brows.AzureStorage">
+  <DataTemplate x:Key="Brows.Style.AzureStorageProvider.Icon">
+    <Viewbox Width="16" Height="16" Stretch="Uniform">
+      <Canvas Width="18" Height="18">
+        <Path Data="M.5,5.79h17v9.48a.57.57,0,0,1-.57.57H1.07a.57.57,0,0,1-.57-.57V5.79Z">
+          <Path.Fill>
+            <LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0">
+              <GradientStop Offset="0" Color="#B3B3B3"/>
+              <GradientStop Offset="0.26" Color="#C1C1C1"/>
+              <GradientStop Offset="1" Color="#E6E6E6"/>
+            </LinearGradientBrush>
+          </Path.Fill>
+        </Path>
+        <Path Fill="#37C2B1"
+              Data="M1.07,2.17H16.93a.57.57,0,0,1,.57.57V5.79H.5V2.73A.57.57,0,0,1,1.07,2.17Z"/>
+        <Path Fill="#FFFFFF"
+              Data="M2.81,6.89H15.18a.27.27,0,0,1,.26.27v1.4a.27.27,0,0,1-.26.27H2.81a.27.27,0,0,1-.26-.27V7.16A.27.27,0,0,1,2.81,6.89Z"/>
+        <Path Fill="#37C2B1"
+              Data="M2.82,9.68H15.19a.27.27,0,0,1,.26.27v1.41a.27.27,0,0,1-.26.27H2.82a.27.27,0,0,1-.26-.27V10A.27.27,0,0,1,2.82,9.68Z"/>
+        <Path Fill="#258277"
+              Data="M2.82,12.5H15.19a.27.27,0,0,1,.26.27v1.41a.27.27,0,0,1-.26.27H2.82a.27.27,0,0,1-.26-.27V12.77A.27.27,0,0,1,2.82,12.5Z"/>
+      </Canvas>
+    </Viewbox>
+  </DataTemplate>
+  <Style TargetType="{x:Type local:AzureStorageProviderControl}">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type local:AzureStorageProviderControl}">
+          <brows:ProviderGrid Provider="{Binding ViewModel, RelativeSource={RelativeSource TemplatedParent}}"
+                          DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}">
+            <brows:ProviderGrid.Resources>
+              <DataTemplate x:Key="{x:Type detail:AzureStorageEntryPreview}">
+                <ContentControl DataContext="{Binding Provider.Observation.Current.Stream}">
+                  <ContentControl.Style>
+                    <Style TargetType="ContentControl">
+                      <Style.Resources>
+                        <ControlTemplate x:Key="TextControl">
+                          <Grid>
+                            <brows:EntryStreamTextControl ViewModel="{Binding}"/>
+                            <brows:EntryStreamViewLoadingControl ViewModel="{Binding}"/>
+                            <brows:EntryStreamViewUnavailableControl ViewModel="{Binding}"/>
+                          </Grid>
+                        </ControlTemplate>
+                        <ControlTemplate x:Key="ImageControl">
+                          <Grid>
+                            <brows:EntryStreamImageControl ViewModel="{Binding}"/>
+                            <brows:EntryStreamViewLoadingControl ViewModel="{Binding}"/>
+                            <brows:EntryStreamViewUnavailableControl ViewModel="{Binding}"/>
+                          </Grid>
+                        </ControlTemplate>
+                      </Style.Resources>
+                      <Setter Property="Template" Value="{x:Null}"/>
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding ForceText}" Value="True">
+                          <Setter Property="Template" Value="{StaticResource TextControl}"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding ForceImage}" Value="True">
+                          <Setter Property="Template" Value="{StaticResource ImageControl}"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding ForceMarkdown}" Value="True">
+                          <Setter Property="Template"
+                              Value="{DynamicResource Brows.Style.EntryStreamMarkdownControl.Preview}"/>
+                        </DataTrigger>
+                        <MultiDataTrigger>
+                          <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding Force}" Value="False"/>
+                            <Condition Binding="{Binding Entry.Leaf}" Value="True"/>
+                          </MultiDataTrigger.Conditions>
+                          <Setter Property="Template">
+                            <Setter.Value>
+                              <ControlTemplate>
+                                <Grid>
+                                  <Control Template="{StaticResource TextControl}"/>
+                                  <Control Template="{StaticResource ImageControl}"/>
+                                </Grid>
+                              </ControlTemplate>
+                            </Setter.Value>
+                          </Setter>
+                        </MultiDataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </ContentControl.Style>
+                </ContentControl>
+              </DataTemplate>
+            </brows:ProviderGrid.Resources>
+            <brows:ProviderGrid.Style>
+              <Style TargetType="brows:ProviderGrid" BasedOn="{StaticResource Brows.Style.ProviderGrid}">
+                <Setter Property="IconTemplate" Value="{StaticResource Brows.Style.AzureStorageProvider.Icon}"/>
+                <Setter Property="Text" Value="{Binding ViewModel}"/>
+                <Setter Property="TextTemplate">
+                  <Setter.Value>
+                    <DataTemplate>
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Address}"/>
+                        <TextBlock Margin="12 0 0 0" Text="{Binding Status}"
+                               Foreground="{DynamicResource Brows.Theme.AzureStorageProvider.StatusForeground}"
+                               FontSize="{DynamicResource Brows.Font.AzureStorageProvider.Status.FontSize}"/>
+                      </StackPanel>
+                    </DataTemplate>
+                  </Setter.Value>
+                </Setter>
+              </Style>
+            </brows:ProviderGrid.Style>
+          </brows:ProviderGrid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <BrowsPrivateDependencies>true</BrowsPrivateDependencies>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Azure.Storage.Blobs" />
+    <PackageReference Include="Azure.Storage.Files.Shares" />
+    <ProjectReference Include="../Brows.Commands.Bookmark/Brows.Commands.Bookmark.csproj" />
+    <None Remove="Resource/Culture/*" />
+    <EmbeddedResource Include="Resource/Culture/_" />
+    <EmbeddedResource Include="Resource/Culture/_.alias" />
+    <EmbeddedResource Include="Resource/Culture/_.s.Command_Conf_AzureStorage" />
+    <EmbeddedResource Include="Resource/Culture/_.s.Command_Conf_AzureStorage_Copy" />
+    <EmbeddedResource Include="Resource/Culture/_.s.Command_Conf_AzureStorage_Open" />
+    <EmbeddedResource Include="Resource/Culture/_.s.Command_Conf_AzureStorage_View" />
+  </ItemGroup>
+</Project>

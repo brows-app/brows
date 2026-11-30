@@ -1,0 +1,25 @@
+﻿<UserControl x:Class="Brows.Notices.ApacheArrowNotice"
+             x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StackPanel>
+    <TextBlock FontWeight="{DynamicResource Brows.Font.Weight.Bold}">
+      Apache Arrow
+    </TextBlock>
+    <TextBlock/>
+    <TextBlock>
+      Website: https://github.com/apache/arrow<LineBreak/>
+      Included in: Apache.Arrow.dll<LineBreak/>
+      License: Apache-2.0
+    </TextBlock>
+    <TextBlock>Copyright 2016-2025 The Apache Software Foundation</TextBlock>
+    <TextBlock xml:space="preserve">This product includes code from FlatBuffers:
+* src/Apache.Arrow/Flatbuf/FlatBuffers/
+
+Copyright: (C) 2014 Google Inc.
+Home page: https://github.com/google/flatbuffers/
+Origin: https://github.com/google/flatbuffers/tree/v23.5.9/net/FlatBuffers
+License: https://www.apache.org/licenses/LICENSE-2.0</TextBlock>
+    <TextBlock>[The full text of the Apache License, Version 2.0, appears under LICENSE TEXTS.]</TextBlock>
+  </StackPanel>
+</UserControl>

@@ -4,15 +4,16 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Azure.Storage.Blobs" Version="12.28.0" />
-    <PackageVersion Include="Brows.Instantiation" Version="1.1.0" />
-    <PackageVersion Include="Brows.IO.Abstractions" Version="1.1.0" />
-    <PackageVersion Include="Brows.IO.Abstractions.Testing" Version="1.1.0" />
-    <PackageVersion Include="Brows.IO.Helpers" Version="1.1.0" />
+    <PackageVersion Include="Azure.Storage.Blobs" Version="12.30.2" />
+    <PackageVersion Include="Azure.Storage.Files.Shares" Version="12.28.1" />
+    <PackageVersion Include="Brows.Instantiation" Version="1.2.1" />
+    <PackageVersion Include="Brows.IO.Abstractions" Version="1.2.1" />
+    <PackageVersion Include="Brows.IO.Abstractions.Testing" Version="1.2.1" />
+    <PackageVersion Include="Brows.IO.Helpers" Version="1.2.1" />
     <PackageVersion Include="Brows.DirectoryListing" Version="1.0.0" />
-    <PackageVersion Include="Brows.Composition" Version="1.1.0" />
-    <PackageVersion Include="Brows.Composition.Testing" Version="1.1.0" />
-    <PackageVersion Include="Brows.IPC.Host" Version="1.1.0" />
+    <PackageVersion Include="Brows.Composition" Version="1.2.1" />
+    <PackageVersion Include="Brows.Composition.Testing" Version="1.2.1" />
+    <PackageVersion Include="Brows.IPC.Host" Version="1.2.1" />
     <PackageVersion Include="Brows.MD.Windows" Version="0.1.0" />
     <PackageVersion Include="Brows.Operations" Version="1.7.0" />
     <PackageVersion Include="Brows.Operations.Composition" Version="1.7.0" />

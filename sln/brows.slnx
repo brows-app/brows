@@ -1,4 +1,4 @@
-<Solution>
+﻿<Solution>
   <Configurations>
     <Platform Name="x64" />
   </Configurations>
@@ -87,6 +87,7 @@
   </Folder>
   <Folder Name="/export/FileSystem/tests/">
     <Project Path="export/tests/Brows.FileSystem.Commands.DrawImage.Tests/Brows.FileSystem.Commands.DrawImage.Tests.csproj" />
+    <Project Path="export/tests/Brows.FileSystem.Commands.DirectoryFound.Tests/Brows.FileSystem.Commands.DirectoryFound.Tests.csproj" />
     <Project Path="export/tests/Brows.FileSystem.Commands.Find.Tests/Brows.FileSystem.Commands.Find.Tests.csproj" />
     <Project Path="export/tests/Brows.FileSystem.Commands.Find.Windows.Tests/Brows.FileSystem.Commands.Find.Windows.Tests.csproj" />
     <Project Path="export/tests/Brows.FileSystem.Commands.SevenZip.Tests/Brows.FileSystem.Commands.SevenZip.Tests.csproj" />
@@ -136,6 +137,14 @@
   <Folder Name="/export/MBox/tests/">
     <Project Path="export/tests/Brows.MBox.Tests/Brows.MBox.Tests.csproj" />
     <Project Path="export/tests/Brows.MBox.Windows.Tests/Brows.MBox.Windows.Tests.csproj" />
+  </Folder>
+  <Folder Name="/export/AzureStorage/">
+    <Project Path="export/source/Brows.AzureStorage/Brows.AzureStorage.csproj" />
+    <Project Path="export/source/windows/Brows.AzureStorage.Windows/Brows.AzureStorage.Windows.csproj" />
+  </Folder>
+  <Folder Name="/export/AzureStorage/tests/">
+    <Project Path="export/tests/Brows.AzureStorage.Tests/Brows.AzureStorage.Tests.csproj" />
+    <Project Path="export/tests/Brows.AzureStorage.Windows.Tests/Brows.AzureStorage.Windows.Tests.csproj" />
   </Folder>
   <Folder Name="/export/SSH/">
     <Project Path="export/source/brows_ssh/brows_ssh.vcxproj" Id="12a5bd53-dafb-44d6-bad7-cce36ed0962f">
@@ -266,6 +275,9 @@
     <File Path="props/root.build.props" />
     <File Path="props/tests.build.props" />
     <File Path="props/windows.build.props" />
+  </Folder>
+  <Folder Name="/_/props/tasks/">
+    <File Path="props/tasks/SelectExportDependencies.cs" />
   </Folder>
   <Folder Name="/_/scripts/">
     <File Path="scripts/brows-agent.ps1" />

@@ -3,6 +3,7 @@
   <PropertyGroup>
     <OutputPath>$(SolutionDir)/out/$(Configuration)/brows.export/</OutputPath>
     <UseCommonOutputDirectory>true</UseCommonOutputDirectory>
+    <_Brows_Property_HostProject>$(MSBuildThisFileDirectory)..\app\source\brows\brows.csproj</_Brows_Property_HostProject>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="$(SolutionDir)/framework/source/Brows.Framework/Brows.Framework.csproj" />
@@ -27,4 +28,73 @@
     <Using Include="Brows.Security"/>
     <Using Include="Brows.Triggers"/>
   </ItemGroup>
+  <UsingTask TaskName="Brows.Build.Tasks.SelectExportDependencies"
+             TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)tasks\SelectExportDependencies.cs" />
+    </Task>
+  </UsingTask>
+  <!--
+    A plugin whose .csproj sets BrowsPrivateDependencies to true gets the NuGet package files that neither the host
+    nor an opted-in project reference deploys, copied into brows.export\<AssemblyName>\. Brows.Composition loads them
+    from there on demand.
+  -->
+  <Target Name="_Brows_Target_CopyExportDependencies"
+          AfterTargets="CopyFilesToOutputDirectory"
+          DependsOnTargets="ResolveReferences"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(BrowsPrivateDependencies)' == 'true'">
+    <MSBuild Projects="$(MSBuildProjectFullPath)"
+             Targets="_Brows_Target_GetPackageRuntimeFiles"
+             Properties="CopyLocalLockFileAssemblies=true; DisablePackageAssetsCache=true">
+      <Output TaskParameter="TargetOutputs" ItemName="_Brows_Item_PackageCopyLocal" />
+    </MSBuild>
+    <MSBuild Projects="@(_MSBuildProjectReferenceExistent)"
+             Targets="_Brows_Target_GetPackageRuntimeFiles"
+             BuildInParallel="$(BuildInParallel)"
+             Properties="%(_MSBuildProjectReferenceExistent.SetConfiguration); %(_MSBuildProjectReferenceExistent.SetPlatform); %(_MSBuildProjectReferenceExistent.SetTargetFramework); CopyLocalLockFileAssemblies=true; DisablePackageAssetsCache=true"
+             RemoveProperties="%(_MSBuildProjectReferenceExistent.GlobalPropertiesToRemove)$(_GlobalPropertiesToRemoveFromProjectReferences)"
+             SkipNonexistentTargets="true"
+             Condition="'@(_MSBuildProjectReferenceExistent)' != ''">
+      <Output TaskParameter="TargetOutputs" ItemName="_Brows_Item_ReferencedQueryFile" />
+    </MSBuild>
+    <ItemGroup>
+      <_Brows_Item_ReferencedPackageRuntimeFile Include="@(_Brows_Item_ReferencedQueryFile)"
+                                                Condition="'%(_Brows_Item_ReferencedQueryFile.Brows_DeploysPrivateDependencies)' == 'true'" />
+    </ItemGroup>
+    <!--
+      Ask the host where its assets file is for these properties, which can move it (for example, an artifacts
+      path), so that the check below and the query agree.
+    -->
+    <MSBuild Projects="$(_Brows_Property_HostProject)"
+             Targets="_Brows_Target_GetProjectAssetsFile"
+             Properties="CopyLocalLockFileAssemblies=true; DisablePackageAssetsCache=true"
+             RemoveProperties="TargetFramework;RuntimeIdentifier;SelfContained">
+      <Output TaskParameter="TargetOutputs" PropertyName="_Brows_Property_HostAssetsFile" />
+    </MSBuild>
+    <MSBuild Projects="$(_Brows_Property_HostProject)"
+             Targets="_Brows_Target_GetPackageRuntimeFiles"
+             Properties="CopyLocalLockFileAssemblies=true; DisablePackageAssetsCache=true"
+             RemoveProperties="TargetFramework;RuntimeIdentifier;SelfContained"
+             Condition="Exists('$(_Brows_Property_HostAssetsFile)')">
+      <Output TaskParameter="TargetOutputs" ItemName="_Brows_Item_HostPackageRuntimeFile" />
+    </MSBuild>
+    <Warning Code="BROWS0004"
+             Text="$(MSBuildProjectName): the host project is not restored at $(_Brows_Property_HostAssetsFile), so files it ships may be copied into brows.export\$(AssemblyName). Restore the host with the same build properties."
+             Condition="!Exists('$(_Brows_Property_HostAssetsFile)')" />
+    <SelectExportDependencies Project="$(MSBuildProjectName)"
+                              RuntimeIdentifiers="win-x64;win"
+                              Candidates="@(_Brows_Item_PackageCopyLocal)"
+                              Referenced="@(_Brows_Item_ReferencedPackageRuntimeFile)"
+                              Host="@(_Brows_Item_HostPackageRuntimeFile)">
+      <Output TaskParameter="Dependencies" ItemName="_Brows_Item_ExportDependency" />
+    </SelectExportDependencies>
+    <Copy SourceFiles="@(_Brows_Item_ExportDependency)"
+          DestinationFiles="@(_Brows_Item_ExportDependency->'$(OutDir)$(AssemblyName)\%(DestinationFileName)')"
+          SkipUnchangedFiles="$(SkipCopyUnchangedFiles)"
+          Retries="$(CopyRetryCount)"
+          RetryDelayMilliseconds="$(CopyRetryDelayMilliseconds)">
+      <Output TaskParameter="DestinationFiles" ItemName="FileWrites" />
+    </Copy>
+  </Target>
 </Project>

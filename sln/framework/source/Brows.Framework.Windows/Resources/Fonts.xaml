@@ -73,4 +73,5 @@
   <FontFamily x:Key="Brows.Font.TextReader.FontFamily">Consolas</FontFamily>
   <s:Double x:Key="Brows.Font.TextReader.FontSize">12</s:Double>
   <FontWeight x:Key="Brows.Font.TextReader.FontWeight">Normal</FontWeight>
+  <s:Double x:Key="Brows.Font.AzureStorageProvider.Status.FontSize">12</s:Double>
 </ResourceDictionary>
